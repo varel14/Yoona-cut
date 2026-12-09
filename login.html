@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" data-page="login">
+<head>
+<meta charset="utf-8">
+<title>Yoona – Connexion</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>.lc form{display:grid;gap:14px;margin-top:18px}.lc label{display:grid;gap:6px;font-weight:500}.lc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px;width:min(400px,100%)}#er{color:var(--r);margin:0;min-height:20px;font-size:13.5px}.demo{margin-top:18px;font-size:13px;color:var(--mute)}.demo button{all:unset;cursor:pointer;color:var(--b2);font-weight:600}.demo button:focus-visible{outline:3px solid var(--b);outline-offset:2px}</style>
+</head>
+<body class="solo">
+<div class="lw"><div class="lc">
+<div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.04em"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#1D5BF5"/><g fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M10.5 10.5C10.5 17 14.5 20 20 22"/><path d="M29.5 10.5C29.5 17 25.5 20 20 22"/><path d="M20 9.5V29"/></g><circle cx="20" cy="31" r="4" fill="#fff"/></svg>Yoona</div>
+<h1 style="margin:20px 0 4px;font-size:22px">Connexion</h1>
+<p class="mu" style="margin:0">Votre adresse e-mail détermine votre espace : administration ou commerçant.</p>
+<form id="lf" novalidate>
+<label>Adresse e-mail<input id="le" type="email" autocomplete="username" required></label>
+<label>Mot de passe<input id="lp" type="password" autocomplete="current-password" required></label>
+<p id="er" role="alert"></p>
+<button class="btn" id="lg" type="submit">Se connecter</button>
+</form>
+<p class="demo">Comptes de démonstration, mot de passe libre :<br><button type="button" data-e="admin@yoona.com">admin@yoona.com</button> · <button type="button" data-e="merchant@yoona.com">merchant@yoona.com</button></p>
+</div></div>
+<script>
+var ACC={"admin@yoona.com":{role:"admin",nom:"Global Admin",to:"index.html"},"merchant@yoona.com":{role:"merchant",nom:"Boutique Mama Ngo",to:"portail.html"}};
+var $=function(i){return document.getElementById(i)};
+try{var a=JSON.parse(localStorage.getItem("yoona-auth")||"null");if(a&&a.role)location.replace(a.role==="admin"?"index.html":"portail.html")}catch(e){}
+document.querySelectorAll("[data-e]").forEach(function(b){b.onclick=function(){$("le").value=b.dataset.e;$("lp").focus()}});
+$("lf").onsubmit=function(e){e.preventDefault();var m=$("le").value.trim().toLowerCase(),c=ACC[m];
+if(!m){$("er").textContent="Saisissez votre adresse e-mail.";return}
+if(!c){$("er").textContent="Aucun compte ne correspond à cette adresse.";return}
+if(!$("lp").value){$("er").textContent="Saisissez votre mot de passe.";return}
+try{localStorage.setItem("yoona-auth",JSON.stringify({email:m,role:c.role,nom:c.nom}))}catch(x){}
+location.href=c.to};
+</script>
+</body>
+</html>
